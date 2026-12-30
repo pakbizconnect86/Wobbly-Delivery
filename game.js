@@ -80,7 +80,7 @@
     bike.position.set(0,0,0);bike.rotation.set(0,0,0);parcelMesh.isVisible=false;pickup.setEnabled(true);
     coins.forEach(c=>{c.setEnabled(true);c.metadata.collected=false});
     hazards.forEach(h=>{h.metadata.hit=false;h.setEnabled(true)});
-    $("coins").textContent="0";$("timer").textContent="00:00";$("parcel").textContent="PICK UP";$("missionText").textContent="PICK UP THE PARCEL";$("distance").textContent="● 155 m";
+    $("coins").textContent="0";$("timer").textContent="00:00";$("parcel").textContent="PICK UP";$("missionText").textContent="PICK UP THE PARCEL";$("distance").textContent="● 34 m";
     $("bottomHint").textContent="HOLD ▲ TO RIDE • COLLECT THE GLOWING PARCEL";
     startTime=performance.now();state.mode="playing";$("startScreen").classList.add("hidden");$("pauseScreen").classList.add("hidden");$("resultScreen").classList.add("hidden");$("game-shell").classList.add("playing");
   }
@@ -118,7 +118,7 @@
     const distance=Math.max(0,Math.round(Math.abs(state.z+(state.parcel?routeLength:34))));$("distance").textContent="● "+distance+" m";
     $("timer").textContent=fmt(state.time);
     if(state.parcel&&state.z<=-routeLength+2){finish(true)}
-    if(!state.parcel&&state.z<-42){toast("YOU MISSED THE PARCEL!");state.z=-42;state.speed=0}
+    if(!state.parcel&&state.z<-42){toast("YOU MISSED THE PARCEL!");finish(false)}
     if(state.z<-routeLength-15&&!state.parcel)finish(false);
     camera.radius=12+Math.max(0,state.speed-15)*.12;camera.heightOffset=5+Math.max(0,state.speed-15)*.06;
   }
