@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101b2c">
+  <title>Wobbly Delivery</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="renderCanvas" aria-label="Wobbly Delivery 3D game"></canvas>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">WD</span><span>WOBBLY<br><b>DELIVERY</b></span></div>
+      <div class="hud">
+        <div class="hud-card"><small>TIME</small><strong id="timer">00:00</strong></div>
+        <div class="hud-card"><small>COINS</small><strong id="coins">0</strong></div>
+        <div class="hud-card parcel-card"><small>PARCEL</small><strong id="parcel">PICK UP</strong></div>
+      </div>
+      <button class="icon-button" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+    </div>
+    <div class="mission-strip"><span class="pulse"></span><span id="missionText">PICK UP THE PARCEL</span><span id="distance">● 140 m</span></div>
+    <div class="toast" id="toast"></div>
+    <section class="overlay" id="startScreen">
+      <div class="panel hero-panel">
+        <div class="eyebrow">SUNNY TOWN • DELIVERY SHIFT 01</div>
+        <h1>WOBBLY<br><em>DELIVERY!</em></h1>
+        <p>Grab the parcel. Dodge the chaos. Make the drop!</p>
+        <div class="hero-stats"><span>🏁 1 CITY ROUTE</span><span>🛵 ARCADE RIDING</span><span>⭐ 3 STAR SCORE</span></div>
+        <button class="primary-button" id="startBtn">START DELIVERY <span>→</span></button>
+        <div class="help-line">PC: WASD / ARROWS &nbsp; • &nbsp; MOBILE: TOUCH CONTROLS</div>
+      </div>
+    </section>
+    <section class="overlay hidden" id="pauseScreen">
+      <div class="panel compact-panel"><div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2><button class="primary-button" id="resumeBtn">RESUME RIDE</button><button class="secondary-button" id="restartBtn">RESTART MISSION</button></div>
+    </section>
+    <section class="overlay hidden" id="resultScreen">
+      <div class="panel compact-panel"><div class="eyebrow" id="resultEyebrow">DELIVERY COMPLETE</div><h2 id="resultTitle">NICE WORK!</h2><div class="stars" id="stars">★★★</div><div class="result-grid"><div><small>TIME</small><b id="resultTime">00:00</b></div><div><small>COINS</small><b id="resultCoins">0</b></div><div><small>PARCEL</small><b id="resultDamage">100%</b></div></div><button class="primary-button" id="nextBtn">RIDE AGAIN <span>→</span></button></div>
+    </section>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="steer-group"><button class="control-button" data-control="left">◀</button><button class="control-button" data-control="right">▶</button></div>
+      <div class="drive-group"><button class="control-button brake" data-control="brake">BRAKE</button><button class="control-button boost" data-control="boost">⚡</button><button class="control-button accelerate" data-control="accelerate">▲</button></div>
+    </div>
+    <div class="bottom-hint" id="bottomHint">HOLD ▲ TO RIDE • COLLECT THE GLOWING PARCEL</div>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
