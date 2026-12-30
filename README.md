@@ -5,7 +5,8 @@ A browser-based 3D arcade delivery game built with Babylon.js.
 ## Current MVP
 - Third-person follow camera
 - Procedural colorful Sunny Town route
-- Arcade scooter movement and steering
+- Cannon.js rigid-body scooter chassis with gravity, road friction and collision bodies
+- Arcade motor, braking, lateral grip, steering and upright stabilization
 - Keyboard and touch controls
 - Parcel pickup and delivery objective
 - Collectible coins, traffic hazards and parcel damage
