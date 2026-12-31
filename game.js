@@ -155,7 +155,8 @@
   }
   makeScene();bindControls();
   engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.04,(now-lastFrame)/1000||0);lastFrame=now;update(dt);scene.render()});
-  window.addEventListener("resize",()=>engine.resize());
+  window.addEventListener("resize",()=>{engine.resize();if(camera){const portrait=window.innerHeight>window.innerWidth&&window.innerWidth<=700;camera.radius=portrait?15:12;camera.heightOffset=portrait?6.5:5;}});
+  if(camera&&window.innerHeight>window.innerWidth&&window.innerWidth<=700){camera.radius=15;camera.heightOffset=6.5;}
   // Keep the render surface crisp and the game in landscape on phones.
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.mode==="playing")pause()});
 })();
